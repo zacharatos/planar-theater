@@ -3,6 +3,14 @@
 All notable changes to this module. Format follows [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 The release workflow uses the section matching the tag as the GitHub release notes, so keep the `## [x.y.z]` headings exact.
 
+## [1.4.1]
+
+### Fixed
+- **Over a map, the panel no longer redraws on every tile update.** Tiles created, changed or deleted on the map redrew the whole panel each time, so a fade or another module moving tiles made it flicker and drop clicks. It now redraws once per burst (150 ms), and only for changes that can alter it (a tile shown, hidden or re-flagged).
+
+### Changed
+- CI and release workflows use `actions/checkout@v5` and `actions/setup-node@v5`; CI runs with read-only repository permissions.
+
 ## [1.4.0]
 
 ### Added

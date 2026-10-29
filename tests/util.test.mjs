@@ -151,3 +151,9 @@ test("tweenTile fades alpha and slides x only when asked", async () => {
   assert.equal(mid.alpha, 0.5);
   assert.ok(Number.isInteger(mid.x), "tile x stays an integer");
 });
+
+test("over a map, only shown/hidden/flag changes to a tile redraw the panel", async () => {
+  const { tileChangeMatters } = await import("../scripts/util.mjs");
+  for (const c of [{ hidden: true }, { alpha: 0 }, { flags: { x: 1 } }, { hidden: false, x: 3 }]) assert.ok(tileChangeMatters(c), JSON.stringify(c));
+  for (const c of [{ x: 10 }, { y: 2, rotation: 5 }, {}, null, undefined]) assert.ok(!tileChangeMatters(c), JSON.stringify(c));
+});

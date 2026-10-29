@@ -12,6 +12,7 @@ import * as overlay from "./overlay.mjs";
 import * as layer from "./layer.mjs";
 import { registerEnrichers, listenForClicks } from "./enrich.mjs";
 import * as pins from "./pins.mjs";
+import { tileChangeMatters } from "./util.mjs";
 
 Hooks.once("init", () => {
   registerSettings();
@@ -88,12 +89,15 @@ Hooks.on("getSceneControlButtons", controls => {
 
 // Keep the open panel in step with the scene (over a map, it lists another scene's tiles).
 for (const hook of ["createTile", "updateTile", "deleteTile"]) {
-  Hooks.on(hook, doc => {
+  Hooks.on(hook, (doc, changed) => {
     const panel = TheaterPanel.instance;
     if (!panel?.rendered) return;
     // Over a map, a tile shown or hidden on the map itself changes the "drawn on this map" notice.
-    if (panel.remote && doc.parent === canvas.scene) panel.render();
-    else if (doc.parent === canvas.scene || panel.remote) panel.refreshSoon();
+    // Debounced, and only for changes that can alter it: a fade or another module moving tiles
+    // sends many updates, and a full redraw for each one made the panel flicker and drop clicks.
+    if (panel.remote && doc.parent === canvas.scene) {
+      if (hook !== "updateTile" || tileChangeMatters(changed)) panel.renderSoon();
+    } else if (doc.parent === canvas.scene || panel.remote) panel.refreshSoon();
   });
 }
 Hooks.on("canvasReady", () => {

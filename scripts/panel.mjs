@@ -34,6 +34,9 @@ const controlSelector = el => {
 /** Quick actions finish before this, so they never flash the busy state. */
 const BUSY_DELAY_MS = 150;
 
+/** Over a map, tile changes in a burst (a fade, several tiles moved) redraw the panel once. */
+const RENDER_DEBOUNCE_MS = 150;
+
 export class TheaterPanel extends ApplicationV2 {
   static DEFAULT_OPTIONS = {
     id: "planar-theater-panel",
@@ -66,6 +69,7 @@ export class TheaterPanel extends ApplicationV2 {
   #boundTo = null;
   #lastGrids = "";
   #timer = null;
+  #renderTimer = null;
   #presenceTimer = null;
 
   get title() {
@@ -125,6 +129,7 @@ export class TheaterPanel extends ApplicationV2 {
   async _onClose() {
     this.#editingId = null;
     clearTimeout(this.#timer);
+    clearTimeout(this.#renderTimer);
     clearTimeout(this.#busyTimer);
     clearInterval(this.#presenceTimer);
   }
@@ -184,6 +189,13 @@ export class TheaterPanel extends ApplicationV2 {
     chip.classList.remove("th-nudge");
     void chip.offsetWidth; // restart the animation
     chip.classList.add("th-nudge");
+  }
+
+  /** A full re-draw, at most once per burst of changes (over a map: tiles shown or hidden there). */
+  renderSoon() {
+    if (!this.rendered) return;
+    clearTimeout(this.#renderTimer);
+    this.#renderTimer = setTimeout(() => { if (this.rendered) this.render(); }, RENDER_DEBOUNCE_MS);
   }
 
   /** Re-draw the grids after tile changes, but only if something visible changed. */

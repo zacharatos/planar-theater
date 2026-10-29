@@ -110,6 +110,7 @@ Lighter images and the asset audit
 - Clear cast button and the "Clear cast on new place" checkbox: NPCs slide out; the checkbox survives a reload.
 - Log in as a player: no Theater button, no panel.
 - Import from the macro: run on a scene made by the old macro; run twice (second does nothing).
+- Over a map with the panel open, show and hide a place several times quickly (and run a fade): the panel redraws once per burst, without flicker, and buttons clicked during it still respond. The "Theater tiles drawn on this map" notice still updates.
 
 ## Changing things
 

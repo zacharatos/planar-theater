@@ -108,6 +108,9 @@ export const playersNotViewing = (users, sceneId) =>
   users.filter(u => u.active && !u.isGM && u.viewedScene !== sceneId);
 
 // ---- tile flag access ----------------------------------------------------
+/** Over a map, does this tile update change what the panel shows (the count of Theater tiles drawn on the map)? */
+export const tileChangeMatters = changed =>
+  !!changed && typeof changed === "object" && ["hidden", "alpha", "flags"].some(k => k in changed);
 export const metaOf = tile => tile?.flags?.[MODULE_ID];
 export const kindOf = tile => metaOf(tile)?.kind ?? "place";
 export const nameOf = tile => {
