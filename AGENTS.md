@@ -51,5 +51,5 @@ Don't write a commit message unless he asks for one. If he does, offer it as a s
 - User-facing text goes in `lang/en.json` **and** `lang/el.json` with the same keys and placeholders; the tests check it. The maintainer writes or reviews interface strings himself (Foundry's AI Content Policy requires human-authored UI text for listed packages), so list any new strings in your hand-off.
 - Tile data lives in `flags.planar-theater`; if you change its shape, bump the schema version and add a migration.
 - Read "Changing things" in `docs/DEVELOPMENT.md` (tile anchors, hidden tiles, z-order) before touching tiles, the canvas, audio or preloading.
-- Version numbers in `module.json`, `package.json` and `CHANGELOG.md`: only change them when asked.
+- **Versions:** change them only when asked (or when the task is a release). A version change updates every reference in the same change: `module.json` (`version` and the `download` URL's `vX.Y.Z`), `package.json` and `package-lock.json` (`version`), a `## [X.Y.Z]` section at the top of `CHANGELOG.md`, and any version a README or doc names. Follow semver: a new feature bumps the minor, a fix the patch.
 - Never add campaign content, publisher text, art or audio to the repo.
