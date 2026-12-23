@@ -128,4 +128,4 @@ Lighter images and the asset audit
 
 ## Versions
 
-Follow [SemVer](https://semver.org/). Update `CHANGELOG.md` first, then tag. Compatibility lives in `module.json` (`minimum`, `verified`); raise `verified` only after testing on that Foundry version.
+Follow [SemVer](https://semver.org/). Update `CHANGELOG.md` first, then the version in `module.json`: a new number there on `main` is a release. Compatibility lives in `module.json` (`minimum`, `verified`); raise `verified` only after testing on that Foundry version.
